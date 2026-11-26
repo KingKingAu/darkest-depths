@@ -1,15 +1,32 @@
 extends Node2D
 
+@export var main: Node2D
+
+@export_category("Scenes")
+@export var room: PackedScene
 @export var exit: PackedScene
+@export var trap: PackedScene
 @export var monster: PackedScene
+
+@export_category("Nodes")
+@export var rooms: Node2D
+@export var entities: Node2D
 
 const ROOM_SIZE = 7
 
+enum tiles {
+	WALL,
+	FLOOR,
+	TRAP,
+	MONSTER
+}
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	generate()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func generate():
+	var r = room.instantiate()
+	
+	r.room_size = ROOM_SIZE
+	rooms.add_child(r)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://xg6e55vbuep0"]
+
+[ext_resource type="Texture2D" uid="uid://cca033163x8a0" path="res://icon.svg" id="1_a2pw7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fnabr"]
+radius = 32.0
+
+[node name="trap" type="Area2D" unique_id=529015248]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1479412174]
+modulate = Color(0.29411766, 0.3764706, 0.3019608, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_a2pw7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=382378182]
+shape = SubResource("CircleShape2D_fnabr")

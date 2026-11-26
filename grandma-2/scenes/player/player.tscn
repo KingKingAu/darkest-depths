@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://bomjycyvar3qi" path="res://scenes/player/player.gd" id="1_dovo2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 32.0
+radius = 30.0
 
 [node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("ray_left", "ray_up")]
+collision_layer = 17
 script = ExtResource("1_dovo2")
 ray_left = NodePath("left")
 ray_up = NodePath("up")
