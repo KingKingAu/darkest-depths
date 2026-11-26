@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://biklf4x7k53b0"]
+
+[ext_resource type="PackedScene" uid="uid://ccupjjv1hw32s" path="res://scenes/player/player.tscn" id="1_hyk8p"]
+[ext_resource type="Script" uid="uid://v0ck3dhqiagy" path="res://scenes/generation/generation.gd" id="1_iuonh"]
+[ext_resource type="Script" uid="uid://d2t2b6071pwvx" path="res://scenes/main/main.gd" id="1_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://bsp8cgr48p0es" path="res://scenes/generation/exit.tscn" id="3_6q06x"]
+[ext_resource type="PackedScene" uid="uid://w6c6x54ro1os" path="res://scenes/spawnings/monster/monster.tscn" id="4_ow5a4"]
+
+[node name="main" type="Node2D" unique_id=116834284]
+script = ExtResource("1_k2fmo")
+
+[node name="generation" type="Node2D" parent="." unique_id=1760588754]
+script = ExtResource("1_iuonh")
+exit = ExtResource("3_6q06x")
+monster = ExtResource("4_ow5a4")
+
+[node name="dungeon" type="TileMapLayer" parent="generation" unique_id=1817154519]
+
+[node name="entities" type="Node2D" parent="generation" unique_id=1325905161]
+
+[node name="player" parent="." unique_id=909385022 instance=ExtResource("1_hyk8p")]
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=476341457]
+ignore_rotation = false
