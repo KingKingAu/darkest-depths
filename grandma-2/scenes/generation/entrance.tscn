@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c6iou37fxp0uv"]
+
+[ext_resource type="Script" uid="uid://bh83beulo0l5i" path="res://scenes/generation/entrance.gd" id="1_agu4s"]
+[ext_resource type="Texture2D" uid="uid://doext73iy17gm" path="res://assets/art/tileset.png" id="2_ydyro"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(64, 64)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k4mk8"]
+texture = ExtResource("2_ydyro")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_htpug"]
+physics_layer_0/collision_layer = 2
+sources/1 = SubResource("TileSetAtlasSource_k4mk8")
+
+[node name="entrance" type="Area2D" unique_id=1443467536 node_paths=PackedStringArray("wall")]
+collision_mask = 16
+script = ExtResource("1_agu4s")
+wall = NodePath("TileMapLayer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=793277727]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=14788848]
+visible = false
+position = Vector2(-32, -32)
+scale = Vector2(4, 4)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_htpug")
+collision_enabled = false
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

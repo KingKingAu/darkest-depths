@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://doext73iy17gm" path="res://assets/art/tileset.png" id="1_cvk8v"]
 [ext_resource type="Script" uid="uid://ssmogmcxkg82" path="res://scenes/generation/room.gd" id="1_f0jdm"]
 [ext_resource type="PackedScene" uid="uid://bsp8cgr48p0es" path="res://scenes/generation/exit.tscn" id="2_bffcb"]
+[ext_resource type="PackedScene" uid="uid://c6iou37fxp0uv" path="res://scenes/generation/entrance.tscn" id="3_qrdj3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f0jdm"]
 texture = ExtResource("1_cvk8v")
@@ -18,6 +19,7 @@ sources/1 = SubResource("TileSetAtlasSource_f0jdm")
 script = ExtResource("1_f0jdm")
 tilemap = NodePath("TileMapLayer")
 exit_scene = ExtResource("2_bffcb")
+entrance_scene = ExtResource("3_qrdj3")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=210329965]
 position = Vector2(32, 32)
