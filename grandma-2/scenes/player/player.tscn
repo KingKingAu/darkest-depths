@@ -5,13 +5,16 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 30.0
 
-[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("ray_left", "ray_up")]
+[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("ray_left", "ray_up_body", "ray_up_area", "ray_right")]
 collision_layer = 17
 script = ExtResource("1_dovo2")
 ray_left = NodePath("left")
-ray_up = NodePath("up")
+ray_up_body = NodePath("up_body")
+ray_up_area = NodePath("up_area")
+ray_right = NodePath("right")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1231562873]
+color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(0, -32, 26, 19, -26, 19)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160522793]
@@ -20,11 +23,19 @@ shape = SubResource("CircleShape2D_g4v7s")
 [node name="left" type="RayCast2D" parent="." unique_id=128375768]
 target_position = Vector2(-64, 0)
 collision_mask = 4
+collide_with_areas = true
 
-[node name="up" type="RayCast2D" parent="." unique_id=1568919016]
+[node name="up_body" type="RayCast2D" parent="." unique_id=1568919016]
 target_position = Vector2(0, -64)
 collision_mask = 6
+
+[node name="up_area" type="RayCast2D" parent="." unique_id=1968854998]
+target_position = Vector2(0, -64)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
 
 [node name="right" type="RayCast2D" parent="." unique_id=682857376]
 target_position = Vector2(64, 0)
 collision_mask = 4
+collide_with_areas = true

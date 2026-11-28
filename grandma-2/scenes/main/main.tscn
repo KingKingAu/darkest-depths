@@ -11,15 +11,17 @@
 [node name="main" type="Node2D" unique_id=116834284]
 script = ExtResource("1_k2fmo")
 
-[node name="generation" type="Node2D" parent="." unique_id=1760588754 node_paths=PackedStringArray("main")]
+[node name="generation" type="Node2D" parent="." unique_id=1760588754 node_paths=PackedStringArray("main", "player")]
 script = ExtResource("1_iuonh")
 main = NodePath("..")
+player = NodePath("../player")
 room = ExtResource("3_hujxm")
 exit = ExtResource("3_6q06x")
 trap = ExtResource("4_hujxm")
 monster = ExtResource("4_ow5a4")
 
-[node name="player" parent="." unique_id=909385022 instance=ExtResource("1_hyk8p")]
+[node name="player" parent="." unique_id=909385022 node_paths=PackedStringArray("generator") instance=ExtResource("1_hyk8p")]
+generator = NodePath("../generation")
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=476341457]
 ignore_rotation = false

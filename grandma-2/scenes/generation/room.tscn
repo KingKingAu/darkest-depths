@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://ssmogmcxkg82" path="res://scenes/generation/room.gd" id="1_f0jdm"]
 [ext_resource type="PackedScene" uid="uid://bsp8cgr48p0es" path="res://scenes/generation/exit.tscn" id="2_bffcb"]
 [ext_resource type="PackedScene" uid="uid://c6iou37fxp0uv" path="res://scenes/generation/entrance.tscn" id="3_qrdj3"]
+[ext_resource type="PackedScene" uid="uid://xg6e55vbuep0" path="res://scenes/spawnings/trap/trap.tscn" id="4_x1qgf"]
+[ext_resource type="PackedScene" uid="uid://w6c6x54ro1os" path="res://scenes/spawnings/monster/monster.tscn" id="5_7l1sp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f0jdm"]
 texture = ExtResource("1_cvk8v")
@@ -15,11 +17,14 @@ texture = ExtResource("1_cvk8v")
 physics_layer_0/collision_layer = 2
 sources/1 = SubResource("TileSetAtlasSource_f0jdm")
 
-[node name="room" type="Node2D" unique_id=1715493385 node_paths=PackedStringArray("tilemap")]
+[node name="room" type="Node2D" unique_id=1715493385 node_paths=PackedStringArray("tilemap", "line")]
 script = ExtResource("1_f0jdm")
 tilemap = NodePath("TileMapLayer")
 exit_scene = ExtResource("2_bffcb")
 entrance_scene = ExtResource("3_qrdj3")
+trap_scene = ExtResource("4_x1qgf")
+monster_scene = ExtResource("5_7l1sp")
+line = NodePath("Line2D")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=210329965]
 position = Vector2(32, 32)
@@ -29,3 +34,6 @@ tile_set = SubResource("TileSet_yf5fn")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=553567948]
 position = Vector2(-32, -32)
 scale = Vector2(4, 4)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1250819475]
+default_color = Color(1, 0, 0, 1)
