@@ -1,16 +1,20 @@
 [gd_scene format=3 uid="uid://ccupjjv1hw32s"]
 
 [ext_resource type="Script" uid="uid://bomjycyvar3qi" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="AudioStream" uid="uid://brlj2pajl78k0" path="res://assets/sfx/kenney_rpg-audio/Audio/footstep02.ogg" id="2_dovo2"]
+[ext_resource type="AudioStream" uid="uid://bbtkdnyw8smdy" path="res://assets/sfx/kenney_rpg-audio/Audio/footstep07.ogg" id="3_gmlin"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 30.0
 
-[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("ray_left", "ray_up_body", "ray_up_area", "ray_right")]
+[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("sound", "ray_left", "up_wall", "up_monster", "up_trap", "ray_right")]
 collision_layer = 17
 script = ExtResource("1_dovo2")
+sound = NodePath("footstep")
 ray_left = NodePath("left")
-ray_up_body = NodePath("up_body")
-ray_up_area = NodePath("up_area")
+up_wall = NodePath("up_wall")
+up_monster = NodePath("up_monster")
+up_trap = NodePath("up_trap")
 ray_right = NodePath("right")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1231562873]
@@ -22,20 +26,32 @@ shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="left" type="RayCast2D" parent="." unique_id=128375768]
 target_position = Vector2(-64, 0)
-collision_mask = 4
-collide_with_areas = true
-
-[node name="up_body" type="RayCast2D" parent="." unique_id=1568919016]
-target_position = Vector2(0, -64)
 collision_mask = 6
+collide_with_areas = true
 
-[node name="up_area" type="RayCast2D" parent="." unique_id=1968854998]
+[node name="up_wall" type="RayCast2D" parent="." unique_id=1568919016]
+target_position = Vector2(0, -64)
+collision_mask = 2
+
+[node name="up_monster" type="RayCast2D" parent="." unique_id=1162764818]
+target_position = Vector2(0, -64)
+collision_mask = 4
+
+[node name="up_trap" type="RayCast2D" parent="." unique_id=1968854998]
 target_position = Vector2(0, -64)
 collision_mask = 4
 collide_with_areas = true
-collide_with_bodies = false
 
 [node name="right" type="RayCast2D" parent="." unique_id=682857376]
 target_position = Vector2(64, 0)
-collision_mask = 4
+collision_mask = 6
 collide_with_areas = true
+
+[node name="footstep" type="AudioStreamPlayer2D" parent="." unique_id=810908898]
+stream = ExtResource("2_dovo2")
+volume_db = -5.0
+
+[node name="hit_wall" type="AudioStreamPlayer2D" parent="." unique_id=198982801]
+stream = ExtResource("3_gmlin")
+volume_db = 2.0
+pitch_scale = 0.6

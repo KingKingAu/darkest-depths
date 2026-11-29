@@ -2,14 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://cca033163x8a0" path="res://icon.svg" id="1_a2pw7"]
 [ext_resource type="Script" uid="uid://dw4h54gmnrrgj" path="res://scenes/spawnings/trap/trap.gd" id="1_fnabr"]
+[ext_resource type="AudioStream" uid="uid://b4jjliuc4njn8" path="res://assets/sfx/kenney_rpg-audio/Audio/metalClick.ogg" id="3_n8whb"]
+[ext_resource type="AudioStream" uid="uid://kytiaptv68qc" path="res://assets/sfx/kenney_rpg-audio/Audio/metalLatch.ogg" id="4_epmxh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fnabr"]
 radius = 30.0
 
-[node name="trap" type="Area2D" unique_id=529015248]
+[node name="trap" type="Area2D" unique_id=529015248 node_paths=PackedStringArray("sound")]
 collision_layer = 4
 collision_mask = 16
 script = ExtResource("1_fnabr")
+sound = NodePath("sound")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1479412174]
 modulate = Color(0.29411766, 0.3764706, 0.3019608, 1)
@@ -18,5 +21,13 @@ texture = ExtResource("1_a2pw7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=382378182]
 shape = SubResource("CircleShape2D_fnabr")
+
+[node name="sound" type="AudioStreamPlayer2D" parent="." unique_id=1021292353]
+stream = ExtResource("3_n8whb")
+volume_db = 5.0
+
+[node name="activate" type="AudioStreamPlayer2D" parent="." unique_id=523993346]
+stream = ExtResource("4_epmxh")
+volume_db = 5.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var sound: AudioStreamPlayer2D
+
 const TILE_SIZE := 64
 const TURNS_TO_MOVE := 2
 
@@ -23,11 +25,10 @@ func _ready() -> void:
 	for cell in tilemap.get_used_cells():
 		path_grid.set_point_solid(cell, true)
 	
+	player.player_moved.connect(_move_ai)
+	
 	_move_ai()
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("up"):
-		_move_ai()
 
 func _move_ai() -> void:
 	var start_cell = tilemap.local_to_map(tilemap.to_local(global_position))
@@ -50,7 +51,15 @@ func _move_ai() -> void:
 	else:
 		if cell_path.size() > 1:
 			var next = cell_path.get(1)
+			if next == player_pos:
+				player.take_damage(1, 1)
+				return
 			global_position = tilemap.to_global(tilemap.map_to_local(next))
 			turn_count = 1
 		
 	
+func sfx():
+	if sound.playing:
+		return
+	sound.pitch_scale = randf_range(0.8, 1.2)
+	sound.play()

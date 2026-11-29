@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://doext73iy17gm" path="res://assets/art/tileset.png" id="1_h82x8"]
 [ext_resource type="Script" uid="uid://mvydl8w4cpep" path="res://scenes/generation/exit.gd" id="1_k4mk8"]
+[ext_resource type="AudioStream" uid="uid://c8y0t2l1b5ivd" path="res://assets/sfx/kenney_rpg-audio/Audio/doorOpen_2.ogg" id="3_htpug"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(64, 64)
@@ -16,10 +17,11 @@ texture = ExtResource("1_h82x8")
 physics_layer_0/collision_layer = 2
 sources/1 = SubResource("TileSetAtlasSource_k4mk8")
 
-[node name="exit" type="Area2D" unique_id=1443467536 node_paths=PackedStringArray("wall")]
+[node name="exit" type="Area2D" unique_id=1443467536 node_paths=PackedStringArray("wall", "sound")]
 collision_mask = 16
 script = ExtResource("1_k4mk8")
 wall = NodePath("TileMapLayer")
+sound = NodePath("AudioStreamPlayer2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=793277727]
 shape = SubResource("RectangleShape2D_g4v7s")
@@ -31,5 +33,8 @@ scale = Vector2(4, 4)
 tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_htpug")
 collision_enabled = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=602750781]
+stream = ExtResource("3_htpug")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
