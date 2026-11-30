@@ -1,34 +1,41 @@
 [gd_scene format=3 uid="uid://dgocsfu4hb5al"]
 
 [ext_resource type="Script" uid="uid://bhsssbct0420j" path="res://scenes/test/player/player.gd" id="1_6keng"]
-[ext_resource type="AudioStream" uid="uid://bncw033v7d3w2" path="res://assets/sfx/kenney_rpg-audio/Audio/bookFlip2.ogg" id="2_yuo4x"]
 [ext_resource type="AudioStream" uid="uid://bbtkdnyw8smdy" path="res://assets/sfx/kenney_rpg-audio/Audio/footstep07.ogg" id="3_rhep4"]
 [ext_resource type="AudioStream" uid="uid://brlj2pajl78k0" path="res://assets/sfx/kenney_rpg-audio/Audio/footstep02.ogg" id="4_ibvj5"]
 [ext_resource type="AudioStream" uid="uid://cdwjmkr4g6dwi" path="res://assets/sfx/kenney_rpg-audio/Audio/knifeSlice.ogg" id="5_tx7qa"]
 [ext_resource type="AudioStream" uid="uid://c7vbe4bqhe8do" path="res://assets/sfx/kenney_rpg-audio/Audio/handleCoins.ogg" id="6_rci67"]
-[ext_resource type="AudioStream" uid="uid://dv8r2hp3rea0j" path="res://assets/sfx/alesiadavina-horror-sound-monster-roar-2-189933_kaOoOs3j.mp3" id="7_rhep4"]
+[ext_resource type="AudioStream" uid="uid://btfw46oxtnu5e" path="res://assets/sfx/alesiadavina-horror-sound-monster-roar-2-189933_kaOoOs3j-faded-out-0-5.wav" id="7_f7wnj"]
 [ext_resource type="AudioStream" uid="uid://b4jjliuc4njn8" path="res://assets/sfx/kenney_rpg-audio/Audio/metalClick.ogg" id="8_ibvj5"]
+[ext_resource type="AudioStream" uid="uid://dv6g8eup6ftcg" path="res://assets/sfx/400 Sounds Pack/Other/whoosh_1.wav" id="9_f7wnj"]
+[ext_resource type="AudioStream" uid="uid://bhwinid1jtf51" path="res://assets/sfx/400 Sounds Pack/Retro/hurt.wav" id="9_rci67"]
+[ext_resource type="AudioStream" uid="uid://dq2arddtuwe3y" path="res://assets/sfx/400 Sounds Pack/UI/sci_fi_hover.wav" id="10_apc6w"]
+[ext_resource type="AudioStream" uid="uid://cbsh51662pnn4" path="res://assets/sfx/400 Sounds Pack/Environment/ambient_wind.wav" id="10_rci67"]
+[ext_resource type="AudioStream" uid="uid://b56hd0wwu4qvr" path="res://assets/sfx/dragon-studio-thudding-heartbeat-372487.mp3" id="12_f7wnj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 30.0
 
-[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("action", "left", "up", "right", "bg", "ray_left", "ray_up", "ray_right")]
+[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("action", "left", "up", "right", "bg", "heartbeat", "ray_left", "ray_up", "ray_right")]
 collision_layer = 17
 script = ExtResource("1_6keng")
 sfx_library = Dictionary[String, AudioStream]({
 "attack": ExtResource("5_tx7qa"),
 "dismantle": ExtResource("6_rci67"),
+"empty": ExtResource("10_apc6w"),
 "footstep": ExtResource("4_ibvj5"),
 "hit_wall": ExtResource("3_rhep4"),
-"monster_sound": ExtResource("7_rhep4"),
+"hurt": ExtResource("9_rci67"),
+"monster_sound": ExtResource("7_f7wnj"),
 "trap_sound": ExtResource("8_ibvj5"),
-"turn": ExtResource("2_yuo4x")
+"turn": ExtResource("9_f7wnj")
 })
 action = NodePath("sounds/action")
 left = NodePath("sounds/left")
 up = NodePath("sounds/up")
 right = NodePath("sounds/right")
 bg = NodePath("sounds/bg")
+heartbeat = NodePath("sounds/heartbeat")
 ray_left = NodePath("left")
 ray_up = NodePath("up")
 ray_right = NodePath("right")
@@ -72,3 +79,12 @@ position = Vector2(999, 0)
 panning_strength = 5.0
 
 [node name="bg" type="AudioStreamPlayer2D" parent="sounds" unique_id=890359173]
+stream = ExtResource("10_rci67")
+volume_db = -5.0
+pitch_scale = 0.1
+autoplay = true
+
+[node name="heartbeat" type="AudioStreamPlayer2D" parent="sounds" unique_id=780460131]
+stream = ExtResource("12_f7wnj")
+pitch_scale = 2.0
+autoplay = true

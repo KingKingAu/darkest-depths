@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://e3c1qtv6422k" path="res://scenes/spawnings/monster/monster.gd" id="1_8o8sy"]
 [ext_resource type="Texture2D" uid="uid://cca033163x8a0" path="res://icon.svg" id="1_se3a8"]
-[ext_resource type="AudioStream" uid="uid://dv8r2hp3rea0j" path="res://assets/sfx/alesiadavina-horror-sound-monster-roar-2-189933_kaOoOs3j.mp3" id="3_5hgqm"]
+[ext_resource type="AudioStream" uid="uid://btfw46oxtnu5e" path="res://assets/sfx/alesiadavina-horror-sound-monster-roar-2-189933_kaOoOs3j-faded-out-0-5.wav" id="3_5hgqm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 30.0

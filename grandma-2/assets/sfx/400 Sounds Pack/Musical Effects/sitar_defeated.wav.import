@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cuhvbqk3ty3l3"
+path="res://.godot/imported/sitar_defeated.wav-09eedb6c4d385168d28f48b51bb7a615.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/Musical Effects/sitar_defeated.wav"
+dest_files=["res://.godot/imported/sitar_defeated.wav-09eedb6c4d385168d28f48b51bb7a615.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

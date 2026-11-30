@@ -1,0 +1,212 @@
+[gd_scene format=3 uid="uid://crm2i684prkcp"]
+
+[ext_resource type="Script" uid="uid://2pauu8bnxmpu" path="res://scenes/ui/control.gd" id="1_p3k0e"]
+[ext_resource type="FontFile" uid="uid://cnbwr5cqxs8gr" path="res://assets/Abaddon_Fonts_v1.2/Abaddon Bold.ttf" id="1_yo0lp"]
+[ext_resource type="FontFile" uid="uid://b3siwu2ksu31u" path="res://assets/Abaddon_Fonts_v1.2/Abaddon Light.ttf" id="2_bchhi"]
+[ext_resource type="AudioStream" uid="uid://dq2arddtuwe3y" path="res://assets/sfx/400 Sounds Pack/UI/sci_fi_hover.wav" id="2_s8me4"]
+[ext_resource type="AudioStream" uid="uid://bbtkdnyw8smdy" path="res://assets/sfx/kenney_rpg-audio/Audio/footstep07.ogg" id="3_u2p1m"]
+[ext_resource type="AudioStream" uid="uid://b4jjliuc4njn8" path="res://assets/sfx/kenney_rpg-audio/Audio/metalClick.ogg" id="4_qyg13"]
+[ext_resource type="AudioStream" uid="uid://btfw46oxtnu5e" path="res://assets/sfx/alesiadavina-horror-sound-monster-roar-2-189933_kaOoOs3j-faded-out-0-5.wav" id="5_0jhn8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.2, 0.20392157, 0.2901961, 0.5764706)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.2520277, 0.25202766, 0.25202748, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="main menu instructions" type="Control" unique_id=316533640 node_paths=PackedStringArray("sound")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p3k0e")
+sound = NodePath("sound")
+empty = ExtResource("2_s8me4")
+wall = ExtResource("3_u2p1m")
+trap = ExtResource("4_qyg13")
+monster = ExtResource("5_0jhn8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1985279610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1774343445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_top = 96
+theme_override_constants/margin_right = 96
+theme_override_constants/margin_bottom = 96
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=594722822]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=1859356646]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=92156333]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1408425034]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=151435501]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("1_yo0lp")
+theme_override_font_sizes/font_size = 32
+text = "W or UP to move forwards
+A or LEFT to turn left
+D or RIGHT to turn right
+SPACE to attack/dismantle traps
+E to listen to stats
+SHIFT to listen to surroundings"
+
+[node name="Label2" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=607804526]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("1_yo0lp")
+theme_override_font_sizes/font_size = 32
+text = "
+AIM:
+Reach the furthest room you can.
+You cannot see.
+But you can hear."
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1950433989]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 32
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=447601379]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("1_yo0lp")
+theme_override_font_sizes/font_size = 32
+text = "When you listen, it plays in
+the following order:"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1244178107]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6392157, 0.63529414, 1, 0.8745098)
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("1_yo0lp")
+theme_override_font_sizes/font_size = 32
+text = "LEFT, FRONT, RIGHT"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=529068450]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("1_yo0lp")
+theme_override_font_sizes/font_size = 32
+text = "Familiarise yourself with these sounds."
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=809717875]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1274509044]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="empty" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=753512324]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_bchhi")
+theme_override_font_sizes/font_size = 32
+text = "EMPTY"
+
+[node name="wall" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1078292925]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_bchhi")
+theme_override_font_sizes/font_size = 32
+text = "WALL"
+
+[node name="trap" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=650827144]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_bchhi")
+theme_override_font_sizes/font_size = 32
+text = "TRAP"
+
+[node name="monster" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1035583054]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_bchhi")
+theme_override_font_sizes/font_size = 32
+text = "MONSTER"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1157241042]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="start" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=2067370571]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_bchhi")
+theme_override_font_sizes/font_size = 32
+text = "Begin
+(intended, blind)"
+
+[node name="debug" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2" unique_id=795695872]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("2_bchhi")
+theme_override_font_sizes/font_size = 32
+text = "Begin
+(debug, sight)"
+
+[node name="sound" type="AudioStreamPlayer" parent="." unique_id=1213324611]
+
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/empty" to="." method="_on_empty_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/wall" to="." method="_on_wall_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/trap" to="." method="_on_trap_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/monster" to="." method="_on_monster_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer2/debug" to="." method="_on_debug_pressed"]

@@ -22,6 +22,26 @@ func generate():
 	r.room_size = ROOM_SIZE
 	r.room_index = main.room_index
 	r.player = player
+	
+	if main.room_index < 2:
+		r.monster_count = 1
+		r.trap_count = 1
+	elif main.room_index < 4:
+		r.monster_count = 1
+		r.trap_count = 2
+	elif main.room_index < 7:
+		r.monster_count = 2
+		r.trap_count = 2
+	elif main.room_index < 11:
+		r.monster_count = 2
+		r.trap_count = 3
+	elif main.room_index < 15:
+		r.monster_count = 3
+		r.trap_count = 3
+	else:
+		r.monster_count = 4
+		r.trap_count = 4
+	
 	add_child(r)
 	
 	main.room_index += 1

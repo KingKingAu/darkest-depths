@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://u3pcbmb1t4sh"
+path="res://.godot/imported/foley_footstep_concrete_1.wav-bc0b2cf2983a07530971b0fd470a2b11.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/Footsteps/foley_footstep_concrete_1.wav"
+dest_files=["res://.godot/imported/foley_footstep_concrete_1.wav-bc0b2cf2983a07530971b0fd470a2b11.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

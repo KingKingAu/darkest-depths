@@ -9,13 +9,15 @@ signal player_moved
 	"attack": null,
 	"dismantle": null,
 	"monster_sound": null,
-	"trap_sound": null
+	"trap_sound": null,
+	"hurt": null
 }
 @export var action: AudioStreamPlayer2D
 @export var left: AudioStreamPlayer2D
 @export var up: AudioStreamPlayer2D
 @export var right: AudioStreamPlayer2D
 @export var bg: AudioStreamPlayer2D
+@export var heartbeat: AudioStreamPlayer2D
 
 @export_category("Nodes")
 @export var main: Node2D
@@ -47,6 +49,10 @@ func _ready() -> void:
 	position.y = generator.ROOM_SIZE / 2 * 64 + (9 - generator.ROOM_SIZE) / 2 * -64 + 64
 
 func _process(delta: float) -> void:
+	
+	if main.game_over:
+		return
+	
 	something_done = false
 	if Input.is_action_just_pressed("right"):
 		rotation_degrees += 90
@@ -62,12 +68,14 @@ func _process(delta: float) -> void:
 				position += transform.y * -64
 				player_moved.emit()
 				play_sfx(action, "footstep")
+				something_done = true
 			else:
 				play_sfx(action, "hit_wall")
 		else:
 			position += transform.y * -64
 			player_moved.emit()
 			play_sfx(action, "footstep")
+			something_done = true
 	elif Input.is_action_just_pressed("action"):
 		if ray_up.is_colliding():
 			if ray_up.get_collider().is_in_group("monster"):
@@ -87,12 +95,18 @@ func _process(delta: float) -> void:
 		if !DisplayServer.tts_is_speaking():
 			DisplayServer.tts_speak("Health, " + str(health) + ",, room,,," + str(main.room_index - 1), voice_id)
 	
+	heartbeat.pitch_scale = 0.75/(float(health)/max_health)
+	print(heartbeat.pitch_scale)
+	
 
 func take_damage(type: int, value: int): ##type 0 = trap, 1 = monster
+	play_sfx(action, "hurt")
 	health -= value
+	
 	if health <= 0:
 		main.finish()
-	something_done = true
+		heartbeat.stop()
+	
 
 func play_sfx(node: AudioStreamPlayer2D, sound: String):
 	if node:
@@ -100,9 +114,15 @@ func play_sfx(node: AudioStreamPlayer2D, sound: String):
 			node.stream = sfx_library[sound]
 			node.pitch_scale = randf_range(0.8, 1.2)
 			node.play()
-			something_done = true
+	
 
 func listen():
+	
+	await get_tree().process_frame
+	
+	ray_left.force_raycast_update()
+	ray_up.force_raycast_update()
+	ray_right.force_raycast_update()
 	
 	surroundings[0] = ray_left.get_collider()
 	surroundings[1] = ray_up.get_collider()
@@ -128,6 +148,8 @@ func listen():
 	var audios = [left, up, right]
 	for s in surrounding_types_list:
 		match s:
+			surrounding_types.AIR:
+				play_sfx(audios[i], "empty")
 			surrounding_types.WALL:
 				play_sfx(audios[i], "hit_wall")
 			surrounding_types.MONSTER:

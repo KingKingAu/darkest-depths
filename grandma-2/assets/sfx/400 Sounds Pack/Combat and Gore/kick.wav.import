@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ykkmhgj8fuwn"
+path="res://.godot/imported/kick.wav-71336db470695a8d97ad5455d0a57cbe.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/Combat and Gore/kick.wav"
+dest_files=["res://.godot/imported/kick.wav-71336db470695a8d97ad5455d0a57cbe.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

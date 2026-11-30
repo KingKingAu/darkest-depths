@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ccsppv7cthgif"
+path="res://.godot/imported/clock_tick_only.wav-e3df4191922c0ffbaf6dc579b49cf76a.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/Environment/clock_tick_only.wav"
+dest_files=["res://.godot/imported/clock_tick_only.wav-e3df4191922c0ffbaf6dc579b49cf76a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

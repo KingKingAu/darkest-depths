@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cgs7gmym8dx0b"
+path="res://.godot/imported/hydraulic_down.wav-519d944d9c0dbf0cd6466a4686bf9f0d.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/Machines/hydraulic_down.wav"
+dest_files=["res://.godot/imported/hydraulic_down.wav-519d944d9c0dbf0cd6466a4686bf9f0d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

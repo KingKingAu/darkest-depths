@@ -51,12 +51,22 @@ func _move_ai() -> void:
 		if cell_path.size() > 1:
 			var next = cell_path.get(1)
 			if next == player_pos:
-				#player.take_damage(1, 1)
 				return
+			
+			var raycast := RayCast2D.new()
+			raycast.set_collision_mask_value(1, false)
+			raycast.set_collision_mask_value(3, true)
+			add_child(raycast)
+			raycast.target_position = raycast.to_local(tilemap.to_global(tilemap.map_to_local(next)))
+			raycast.force_raycast_update()
+			if raycast.is_colliding():
+				raycast.queue_free()
+				return
+			raycast.queue_free()
+			
 			global_position = tilemap.to_global(tilemap.map_to_local(next))
 			turn_count = 1
-		
-	
+
 func sfx():
 	if sound.playing:
 		return

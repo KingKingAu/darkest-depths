@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dmqm52uxxlv2h"
+path="res://.godot/imported/paper_tear_2.wav-e779693f9bf76e5c6742041b3e758067.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/Materials/paper_tear_2.wav"
+dest_files=["res://.godot/imported/paper_tear_2.wav-e779693f9bf76e5c6742041b3e758067.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

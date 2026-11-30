@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dsg0g7yc3t2qc"
+path="res://.godot/imported/toggle_off.wav-f28bc67041bda1fd28cc691095710df2.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/UI/toggle_off.wav"
+dest_files=["res://.godot/imported/toggle_off.wav-f28bc67041bda1fd28cc691095710df2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

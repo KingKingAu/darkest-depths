@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dq2arddtuwe3y"
+path="res://.godot/imported/sci_fi_hover.wav-072658eea48089e9e9bdbd36d69f9e44.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/UI/sci_fi_hover.wav"
+dest_files=["res://.godot/imported/sci_fi_hover.wav-072658eea48089e9e9bdbd36d69f9e44.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

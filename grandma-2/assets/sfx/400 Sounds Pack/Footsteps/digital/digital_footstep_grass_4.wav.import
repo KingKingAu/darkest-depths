@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://duhp4x0ih1irr"
+path="res://.godot/imported/digital_footstep_grass_4.wav-a873b8b235032fe7b4e08355e79c929a.sample"
+
+[deps]
+
+source_file="res://assets/sfx/400 Sounds Pack/Footsteps/digital/digital_footstep_grass_4.wav"
+dest_files=["res://.godot/imported/digital_footstep_grass_4.wav-a873b8b235032fe7b4e08355e79c929a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
