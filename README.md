@@ -1,3 +1,4 @@
+Made in Godot 4.7.2.stable.steam
 You can play this demo on itch, https://kau22.itch.io/darkest-depths
 
 An Audio Only dungeon crawler roguelike where you go through procedurally generated 7x7 rooms with traps and monsters, and you can only hear the space on your left, in front, and on your right. Instead of sight, you rely on the order in which the sounds play (left, front, right) and depending on the sound you choose which direction to go (you can only move forwards, so you have to turn left or right).
