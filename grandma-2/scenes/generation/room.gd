@@ -24,6 +24,7 @@ var room: Array[Array]
 var player: CharacterBody2D
 
 func _ready() -> void:
+	tilemap.add_to_group("wall")
 	var room_pixel_height: float = (room_size- 1) * 64
 	position = Vector2(0, -room_index * room_pixel_height)
 	var mid = room_size / 2

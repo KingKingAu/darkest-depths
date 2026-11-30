@@ -1,14 +1,8 @@
 extends CharacterBody2D
 
 signal player_moved
-@export_group("Sound")
-@export var sfx_library: Dictionary[String, AudioStream] = {
-	"turn": null,
-	"hit_wall": null,
-	"footstep": null,
-	"attack": null,
-	"dismantle": null
-}
+
+@export var sound: AudioStreamPlayer2D
 
 @export_category("Nodes")
 @export var main: Node2D
@@ -50,10 +44,13 @@ func _process(delta: float) -> void:
 			else:
 				position += transform.y * -64
 				player_moved.emit()
+				sound.pitch_scale = randf_range(0.8, 1.2)
+				sound.play()
 			did_something = true
-			
-	
-
+		else:
+			$hit_wall.pitch_scale = randf_range(0.4, 0.6)
+			$hit_wall.play()
+				
 	surroundings[0] = ray_left.get_collider()
 	if up_monster.is_colliding():
 		surroundings[1] = up_monster.get_collider()
@@ -65,9 +62,24 @@ func _process(delta: float) -> void:
 		surroundings[1] = null
 	surroundings[2] = ray_right.get_collider()
 	
+	if Input.is_action_just_pressed("listen") or did_something and !listening:
+		listen()
 
 func take_damage(type, value): ##type 0 = trap, 1 = monster
 	health -= value
 	
 	if health <= 0:
 		main.finish()
+
+func listen():
+	listening = true
+	for s in surroundings:
+		await get_tree().create_timer(0.1).timeout
+		if s:
+			if s is Area2D or s is CharacterBody2D and s is not TileMapLayer:
+				s.sfx()
+			elif s is TileMapLayer:
+				$hit_wall.pitch_scale = randf_range(0.4, 0.6)
+				$hit_wall.play()
+		await get_tree().create_timer(0.5).timeout
+	listening = false

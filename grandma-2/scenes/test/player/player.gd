@@ -1,8 +1,21 @@
 extends CharacterBody2D
 
 signal player_moved
-
-@export var sound: AudioStreamPlayer2D
+@export_group("Sound")
+@export var sfx_library: Dictionary[String, AudioStream] = {
+	"turn": null,
+	"hit_wall": null,
+	"footstep": null,
+	"attack": null,
+	"dismantle": null,
+	"monster_sound": null,
+	"trap_sound": null
+}
+@export var action: AudioStreamPlayer2D
+@export var left: AudioStreamPlayer2D
+@export var up: AudioStreamPlayer2D
+@export var right: AudioStreamPlayer2D
+@export var bg: AudioStreamPlayer2D
 
 @export_category("Nodes")
 @export var main: Node2D
@@ -10,76 +23,119 @@ signal player_moved
 
 @export_category("RayCasts")
 @export var ray_left: RayCast2D
-@export var up_wall: RayCast2D
-@export var up_monster: RayCast2D
-@export var up_trap: RayCast2D
+@export var ray_up: RayCast2D
 @export var ray_right: RayCast2D
 
 var max_health := 3
 var health = max_health
 
 var surroundings := [null, null, null]
+enum surrounding_types {AIR, WALL, MONSTER, TRAP}
 
 var listening: bool
+var something_done := false
+
+var voices = DisplayServer.tts_get_voices_for_language("en")
+var voice_id = voices[0]
 
 func _ready() -> void:
 	health = max_health
+	listening = false
 	# idk why doing this makes the player position able to relative to room size???
 	# for some reason it works so i'm leaving it like this
 	position.x = (9 - generator.ROOM_SIZE) / 2 * -64 + 64
 	position.y = generator.ROOM_SIZE / 2 * 64 + (9 - generator.ROOM_SIZE) / 2 * -64 + 64
 
 func _process(delta: float) -> void:
-	var did_something := false
+	something_done = false
 	if Input.is_action_just_pressed("right"):
 		rotation_degrees += 90
-		did_something = true
+		play_sfx(action, "turn")
 	elif Input.is_action_just_pressed("left"):
 		rotation_degrees -= 90
-		did_something = true
+		play_sfx(action, "turn")
 	elif Input.is_action_just_pressed("up"):
-		if !up_wall.is_colliding():
-			if up_monster.is_colliding():
+		if ray_up.is_colliding():
+			if ray_up.get_collider().is_in_group("monster"):
 				take_damage(1, 1)
-			else:
+			elif ray_up.get_collider().is_in_group("trap"):
 				position += transform.y * -64
 				player_moved.emit()
-				sound.pitch_scale = randf_range(0.8, 1.2)
-				sound.play()
-			did_something = true
+				play_sfx(action, "footstep")
+			else:
+				play_sfx(action, "hit_wall")
 		else:
-			$hit_wall.pitch_scale = randf_range(0.4, 0.6)
-			$hit_wall.play()
-				
-	surroundings[0] = ray_left.get_collider()
-	if up_monster.is_colliding():
-		surroundings[1] = up_monster.get_collider()
-	elif up_trap.is_colliding():
-		surroundings[1] = up_trap.get_collider()
-	elif up_wall.is_colliding():
-		surroundings[1] = up_wall.get_collider()
-	else:
-		surroundings[1] = null
-	surroundings[2] = ray_right.get_collider()
+			position += transform.y * -64
+			player_moved.emit()
+			play_sfx(action, "footstep")
+	elif Input.is_action_just_pressed("action"):
+		if ray_up.is_colliding():
+			if ray_up.get_collider().is_in_group("monster"):
+				play_sfx(action, "attack")
+				ray_up.get_collider().free()
+			elif ray_up.get_collider().is_in_group("trap"):
+				if !ray_up.get_collider().inactive:
+					play_sfx(action, "dismantle")
+					ray_up.get_collider().inactive = true
+			else:
+				play_sfx(action, "hit_wall")
 	
-	if Input.is_action_just_pressed("listen") or did_something and !listening:
+	if Input.is_action_just_pressed("listen") or something_done:
 		listen()
-
-func take_damage(type, value): ##type 0 = trap, 1 = monster
-	health -= value
 	
+	if Input.is_action_just_pressed("info"):
+		if !DisplayServer.tts_is_speaking():
+			DisplayServer.tts_speak("Health, " + str(health) + ",, room,,," + str(main.room_index - 1), voice_id)
+	
+
+func take_damage(type: int, value: int): ##type 0 = trap, 1 = monster
+	health -= value
 	if health <= 0:
 		main.finish()
+	something_done = true
+
+func play_sfx(node: AudioStreamPlayer2D, sound: String):
+	if node:
+		if sfx_library.has(sound):
+			node.stream = sfx_library[sound]
+			node.pitch_scale = randf_range(0.8, 1.2)
+			node.play()
+			something_done = true
 
 func listen():
+	
+	surroundings[0] = ray_left.get_collider()
+	surroundings[1] = ray_up.get_collider()
+	surroundings[2] = ray_right.get_collider()
+	
+	if listening:
+		return
 	listening = true
+	
+	var surrounding_types_list := []
+	
 	for s in surroundings:
-		await get_tree().create_timer(0.1).timeout
-		if s:
-			if s is Area2D or s is CharacterBody2D and s is not TileMapLayer:
-				s.sfx()
-			elif s is TileMapLayer:
-				$hit_wall.pitch_scale = randf_range(0.4, 0.6)
-				$hit_wall.play()
+		if !s:
+			surrounding_types_list.append(surrounding_types.AIR)
+		elif s.is_in_group("monster"):
+			surrounding_types_list.append(surrounding_types.MONSTER)
+		elif s.is_in_group("trap"):
+			surrounding_types_list.append(surrounding_types.TRAP)
+		elif s.is_in_group("wall"):
+			surrounding_types_list.append(surrounding_types.WALL)
+	
+	var i = 0
+	var audios = [left, up, right]
+	for s in surrounding_types_list:
+		match s:
+			surrounding_types.WALL:
+				play_sfx(audios[i], "hit_wall")
+			surrounding_types.MONSTER:
+				play_sfx(audios[i], "monster_sound")
+			surrounding_types.TRAP:
+				play_sfx(audios[i], "trap_sound")
+		i += 1
 		await get_tree().create_timer(0.5).timeout
+	
+	
 	listening = false

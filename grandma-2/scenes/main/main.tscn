@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://biklf4x7k53b0"]
 
-[ext_resource type="PackedScene" uid="uid://ccupjjv1hw32s" path="res://scenes/player/player.tscn" id="1_hyk8p"]
 [ext_resource type="Script" uid="uid://v0ck3dhqiagy" path="res://scenes/generation/generation.gd" id="1_iuonh"]
 [ext_resource type="Script" uid="uid://d2t2b6071pwvx" path="res://scenes/main/main.gd" id="1_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://bsp8cgr48p0es" path="res://scenes/generation/exit.tscn" id="3_6q06x"]
 [ext_resource type="PackedScene" uid="uid://d0lbd6xogekmd" path="res://scenes/generation/room.tscn" id="3_hujxm"]
 [ext_resource type="PackedScene" uid="uid://xg6e55vbuep0" path="res://scenes/spawnings/trap/trap.tscn" id="4_hujxm"]
 [ext_resource type="PackedScene" uid="uid://w6c6x54ro1os" path="res://scenes/spawnings/monster/monster.tscn" id="4_ow5a4"]
+[ext_resource type="PackedScene" uid="uid://dgocsfu4hb5al" path="res://scenes/test/player/player.tscn" id="8_yyfjg"]
 
 [node name="main" type="Node2D" unique_id=116834284]
 script = ExtResource("1_k2fmo")
@@ -14,15 +14,53 @@ script = ExtResource("1_k2fmo")
 [node name="generation" type="Node2D" parent="." unique_id=1760588754 node_paths=PackedStringArray("main", "player")]
 script = ExtResource("1_iuonh")
 main = NodePath("..")
-player = NodePath("../player")
+player = NodePath("../test")
 room = ExtResource("3_hujxm")
 exit = ExtResource("3_6q06x")
 trap = ExtResource("4_hujxm")
 monster = ExtResource("4_ow5a4")
 
-[node name="player" parent="." unique_id=909385022 node_paths=PackedStringArray("main", "generator") instance=ExtResource("1_hyk8p")]
+[node name="test" parent="." unique_id=347154550 node_paths=PackedStringArray("main", "generator") instance=ExtResource("8_yyfjg")]
 main = NodePath("..")
 generator = NodePath("../generation")
 
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=476341457]
-ignore_rotation = false
+[node name="Camera2D" type="Camera2D" parent="." unique_id=476341457]
+
+[node name="MarginContainer" type="MarginContainer" parent="Camera2D" unique_id=1935830567]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/MarginContainer" unique_id=1518698712]
+layout_mode = 2
+
+[node name="room" type="Label" parent="Camera2D/MarginContainer/VBoxContainer" unique_id=1258565834]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "ROOM:"
+
+[node name="hp" type="Label" parent="Camera2D/MarginContainer/VBoxContainer" unique_id=450632694]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "HEALTH:"
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D" unique_id=913973795]
+visible = false
+z_index = 1
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 1)

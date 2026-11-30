@@ -1,15 +1,36 @@
 [gd_scene format=3 uid="uid://dgocsfu4hb5al"]
 
-[ext_resource type="Script" uid="uid://bomjycyvar3qi" path="res://scenes/player/player.gd" id="1_0p2m8"]
+[ext_resource type="Script" uid="uid://bhsssbct0420j" path="res://scenes/test/player/player.gd" id="1_6keng"]
+[ext_resource type="AudioStream" uid="uid://bncw033v7d3w2" path="res://assets/sfx/kenney_rpg-audio/Audio/bookFlip2.ogg" id="2_yuo4x"]
+[ext_resource type="AudioStream" uid="uid://bbtkdnyw8smdy" path="res://assets/sfx/kenney_rpg-audio/Audio/footstep07.ogg" id="3_rhep4"]
+[ext_resource type="AudioStream" uid="uid://brlj2pajl78k0" path="res://assets/sfx/kenney_rpg-audio/Audio/footstep02.ogg" id="4_ibvj5"]
+[ext_resource type="AudioStream" uid="uid://cdwjmkr4g6dwi" path="res://assets/sfx/kenney_rpg-audio/Audio/knifeSlice.ogg" id="5_tx7qa"]
+[ext_resource type="AudioStream" uid="uid://c7vbe4bqhe8do" path="res://assets/sfx/kenney_rpg-audio/Audio/handleCoins.ogg" id="6_rci67"]
+[ext_resource type="AudioStream" uid="uid://dv8r2hp3rea0j" path="res://assets/sfx/alesiadavina-horror-sound-monster-roar-2-189933_kaOoOs3j.mp3" id="7_rhep4"]
+[ext_resource type="AudioStream" uid="uid://b4jjliuc4njn8" path="res://assets/sfx/kenney_rpg-audio/Audio/metalClick.ogg" id="8_ibvj5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 30.0
 
-[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("ray_left", "up_wall", "ray_right")]
+[node name="player" type="CharacterBody2D" unique_id=909385022 node_paths=PackedStringArray("action", "left", "up", "right", "bg", "ray_left", "ray_up", "ray_right")]
 collision_layer = 17
-script = ExtResource("1_0p2m8")
+script = ExtResource("1_6keng")
+sfx_library = Dictionary[String, AudioStream]({
+"attack": ExtResource("5_tx7qa"),
+"dismantle": ExtResource("6_rci67"),
+"footstep": ExtResource("4_ibvj5"),
+"hit_wall": ExtResource("3_rhep4"),
+"monster_sound": ExtResource("7_rhep4"),
+"trap_sound": ExtResource("8_ibvj5"),
+"turn": ExtResource("2_yuo4x")
+})
+action = NodePath("sounds/action")
+left = NodePath("sounds/left")
+up = NodePath("sounds/up")
+right = NodePath("sounds/right")
+bg = NodePath("sounds/bg")
 ray_left = NodePath("left")
-up_wall = NodePath("up")
+ray_up = NodePath("up")
 ray_right = NodePath("right")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1231562873]
@@ -26,7 +47,8 @@ collide_with_areas = true
 
 [node name="up" type="RayCast2D" parent="." unique_id=1568919016]
 target_position = Vector2(0, -64)
-collision_mask = 2
+collision_mask = 6
+collide_with_areas = true
 
 [node name="right" type="RayCast2D" parent="." unique_id=682857376]
 target_position = Vector2(64, 0)
@@ -38,15 +60,15 @@ collide_with_areas = true
 [node name="action" type="AudioStreamPlayer2D" parent="sounds" unique_id=1869687331]
 
 [node name="left" type="AudioStreamPlayer2D" parent="sounds" unique_id=13314111]
-position = Vector2(-100, 0)
+position = Vector2(-999, 0)
 panning_strength = 5.0
 
 [node name="up" type="AudioStreamPlayer2D" parent="sounds" unique_id=1058026405]
-position = Vector2(0, -100)
+position = Vector2(0, -999)
 panning_strength = 5.0
 
 [node name="right" type="AudioStreamPlayer2D" parent="sounds" unique_id=1346956345]
-position = Vector2(100, 0)
+position = Vector2(999, 0)
 panning_strength = 5.0
 
 [node name="bg" type="AudioStreamPlayer2D" parent="sounds" unique_id=890359173]

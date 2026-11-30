@@ -29,7 +29,6 @@ func _ready() -> void:
 	
 	_move_ai()
 
-
 func _move_ai() -> void:
 	var start_cell = tilemap.local_to_map(tilemap.to_local(global_position))
 	var player_pos = tilemap.local_to_map(tilemap.to_local(player.global_position))
@@ -52,7 +51,7 @@ func _move_ai() -> void:
 		if cell_path.size() > 1:
 			var next = cell_path.get(1)
 			if next == player_pos:
-				player.take_damage(1, 1)
+				#player.take_damage(1, 1)
 				return
 			global_position = tilemap.to_global(tilemap.map_to_local(next))
 			turn_count = 1

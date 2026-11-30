@@ -8,7 +8,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_fnabr"]
 radius = 30.0
 
-[node name="trap" type="Area2D" unique_id=529015248 node_paths=PackedStringArray("sound")]
+[node name="trap" type="Area2D" unique_id=529015248 node_paths=PackedStringArray("sound") groups=["trap"]]
 collision_layer = 4
 collision_mask = 16
 script = ExtResource("1_fnabr")

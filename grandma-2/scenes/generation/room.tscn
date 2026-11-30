@@ -26,7 +26,7 @@ trap_scene = ExtResource("4_x1qgf")
 monster_scene = ExtResource("5_7l1sp")
 line = NodePath("Line2D")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=210329965]
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=210329965 groups=["wall"]]
 position = Vector2(32, 32)
 scale = Vector2(4, 4)
 tile_set = SubResource("TileSet_yf5fn")
